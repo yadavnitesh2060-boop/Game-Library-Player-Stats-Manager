@@ -3,23 +3,16 @@
 
 
 using Game_Library___Player_Stats_Manager.Models;
+using Game_Library___Player_Stats_Manager.Services;
 
-List<Player> players = new List<Player>();
+PlayerService service = new PlayerService();
 
 // Add players
-players.Add(new Player("P001", "Nitesh"));
-players.Add(new Player("P002", "Bikram"));
-players.Add(new Player("P003", "Ram"));
-players.Add(new Player("P004", "Rahul"));
-players.Add(new Player("P005", "Biki"));
-
-Console.WriteLine("===== Game Library Players =====");
+service.AddPlayer(new Player("P001", "Nitesh"));
+service.AddPlayer(new Player("P002", "Bikram"));
+service.AddPlayer(new Player("P003", "Ram"));
+service.AddPlayer(new Player("P004", "Rahul"));
+service.AddPlayer(new Player("P005", "Biki"));
 
 // Display all players
-foreach (Player player in players)
-{
-    Console.WriteLine("Player ID: " + player.playerId);
-    Console.WriteLine("Username: " + player.username);
-
-    Console.WriteLine();
-}
+service.DisplayPlayers();
