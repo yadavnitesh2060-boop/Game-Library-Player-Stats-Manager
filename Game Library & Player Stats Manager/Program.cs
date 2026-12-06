@@ -16,3 +16,10 @@ service.AddPlayer(new Player("P005", "Biki"));
 
 // Display all players
 service.DisplayPlayers();
+
+// Search Player
+Console.WriteLine("\nEnter Player ID or Username:");
+
+string searchValue = Console.ReadLine() ?? string.Empty;
+
+service.SearchPlayer(searchValue);

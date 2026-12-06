@@ -35,6 +35,27 @@ namespace Game_Library___Player_Stats_Manager.Services
                 Console.WriteLine();
             }
         }
-    }
+
+        // Search Player Method
+        public void SearchPlayer(string searchValue)
+        {
+            Player? foundPlayer = players.Find(p =>
+                p.playerId.Equals(searchValue, StringComparison.OrdinalIgnoreCase) ||
+                p.username.Equals(searchValue, StringComparison.OrdinalIgnoreCase));
+
+            if (foundPlayer != null)
+            {
+                Console.WriteLine("\n===== Player Found =====");
+                Console.WriteLine("Player ID: " + foundPlayer.playerId);
+                Console.WriteLine("Username: " + foundPlayer.username);
+            }
+            else
+            {
+                Console.WriteLine("\nPlayer Not Found!");
+            }
+        }
+       }
 }
+
+
 
