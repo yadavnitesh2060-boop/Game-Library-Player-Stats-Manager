@@ -54,8 +54,26 @@ namespace Game_Library___Player_Stats_Manager.Services
                 Console.WriteLine("\nPlayer Not Found!");
             }
         }
-       }
-}
+        // Update Player Method
+        public void UpdatePlayer(string playerId, string newUsername)
+        {
+            Player? player = players.Find(p => p.playerId == playerId);
+
+            if (player != null)
+            {
+                player.username = newUsername;
+
+                Console.WriteLine("\nPlayer Updated Successfully!");
+                Console.WriteLine("Player ID: " + player.playerId);
+                Console.WriteLine("New Username: " + player.username);
+            }
+            else
+            {
+                Console.WriteLine("\nPlayer Not Found!");
+            }
+        }
+    }
+} 
 
 
 

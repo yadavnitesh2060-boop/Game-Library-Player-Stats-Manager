@@ -23,3 +23,17 @@ Console.WriteLine("\nEnter Player ID or Username:");
 string searchValue = Console.ReadLine() ?? string.Empty;
 
 service.SearchPlayer(searchValue);
+
+
+// Update Player
+Console.WriteLine("\nEnter Player ID to Update:");
+string updateId = Console.ReadLine() ?? "";
+
+Console.WriteLine("Enter New Username:");
+string newUsername = Console.ReadLine() ?? "";
+
+service.UpdatePlayer(updateId, newUsername);
+
+// Display Updated Players
+service.DisplayPlayers();
+
