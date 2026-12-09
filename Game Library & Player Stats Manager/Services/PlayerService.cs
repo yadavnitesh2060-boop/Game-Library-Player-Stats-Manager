@@ -72,8 +72,29 @@ namespace Game_Library___Player_Stats_Manager.Services
                 Console.WriteLine("\nPlayer Not Found!");
             }
         }
+        // Delete Player Method
+        public void DeletePlayer(string playerId)
+        {
+            Player? player = players.Find(p =>
+                p.playerId.Equals(
+                    playerId,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (player != null)
+            {
+                players.Remove(player);
+
+                Console.WriteLine("\nPlayer Deleted Successfully!");
+                Console.WriteLine("Deleted Player ID: " + player.playerId);
+                Console.WriteLine("Deleted Username: " + player.username);
+            }
+            else
+            {
+                Console.WriteLine("\nPlayer Not Found!");
+            }
+        }
     }
-} 
+}
 
 
 

@@ -37,3 +37,12 @@ service.UpdatePlayer(updateId, newUsername);
 // Display Updated Players
 service.DisplayPlayers();
 
+
+// Delete Player
+Console.WriteLine("\nEnter Player ID to Delete:");
+string deleteId = Console.ReadLine() ?? "";
+
+service.DeletePlayer(deleteId);
+
+// Display Remaining Players
+service.DisplayPlayers();
