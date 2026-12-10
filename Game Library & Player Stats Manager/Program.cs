@@ -46,3 +46,22 @@ service.DeletePlayer(deleteId);
 
 // Display Remaining Players
 service.DisplayPlayers();
+
+
+// Create Game Statistics
+GameStatistics stats = new GameStatistics(
+    "P001",
+    10,
+    7,
+    3,
+    1500
+);
+
+// Display Game Statistics
+Console.WriteLine("\n===== Game Statistics =====");
+Console.WriteLine("Player ID: " + stats.playerId);
+Console.WriteLine("Games Played: " + stats.gamesPlayed);
+Console.WriteLine("Games Won: " + stats.gamesWon);
+Console.WriteLine("Games Lost: " + stats.gamesLost);
+Console.WriteLine("Total Score: " + stats.totalScore);
+
