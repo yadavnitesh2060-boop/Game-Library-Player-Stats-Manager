@@ -65,3 +65,114 @@ Console.WriteLine("Games Won: " + stats.gamesWon);
 Console.WriteLine("Games Lost: " + stats.gamesLost);
 Console.WriteLine("Total Score: " + stats.totalScore);
 
+
+
+
+// Create Statistics Service
+StatisticsService statisticsService = new StatisticsService();
+
+// Add Player Statistics
+statisticsService.AddStatistics(
+    new GameStatistics("P001", 10, 7, 3, 1500)
+);
+
+statisticsService.AddStatistics(
+    new GameStatistics("P002", 8, 5, 3, 1200)
+);
+
+// Display Statistics
+statisticsService.DisplayStatistics();
+
+// Update Player Statistics
+statisticsService.UpdateStatistics(
+    "P001",
+    15,
+    10,
+    5,
+    2500
+);
+
+// Display Updated Statistics
+statisticsService.DisplayStatistics();
+
+
+// Test Invalid Statistics
+statisticsService.AddStatistics(
+    new GameStatistics("P003", 5, 4, 3, 1000)
+);
+
+
+
+// Add Statistics
+Console.WriteLine("\n===== ADD STATISTICS =====");
+
+statisticsService.AddStatistics(
+    new GameStatistics("P001", 10, 7, 3, 1500));
+
+statisticsService.AddStatistics(
+    new GameStatistics("P002", 8, 5, 3, 1200));
+
+
+// 1. Search Statistics
+Console.WriteLine("\n===== 1. SEARCH STATISTICS =====");
+
+statisticsService.SearchStatistics("P001");
+
+
+// 2. Delete Statistics
+Console.WriteLine("\n===== 2. DELETE STATISTICS =====");
+
+statisticsService.DeleteStatistics("P002");
+
+
+// 3. Win Percentage Calculation
+Console.WriteLine("\n===== 3. WIN PERCENTAGE =====");
+
+statisticsService.CalculateWinPercentage("P001");
+
+
+// 4. Player ID Exists Check
+Console.WriteLine("\n===== 4. PLAYER ID EXISTS CHECK =====");
+
+if (service.PlayerExists("P001"))
+{
+    Console.WriteLine("P001 Player Exists!");
+}
+else
+{
+    Console.WriteLine("P001 Player Does Not Exist!");
+}
+
+
+// 5. Complete Testing - Input Validation
+Console.WriteLine("\n===== 5. COMPLETE TESTING =====");
+
+// Invalid Player ID
+statisticsService.AddStatistics(
+    new GameStatistics("P999", 5, 3, 2, 1000));
+
+// Negative Score
+statisticsService.AddStatistics(
+    new GameStatistics("P001", 5, 3, 2, -100));
+
+// Games Won + Lost greater than Games Played
+statisticsService.AddStatistics(
+    new GameStatistics("P001", 5, 4, 3, 1000));
+
+
+// Update Statistics
+Console.WriteLine("\n===== UPDATE STATISTICS =====");
+
+statisticsService.UpdateStatistics(
+    "P001", 15, 10, 5, 2500);
+
+
+// Display Final Statistics
+Console.WriteLine("\n===== FINAL STATISTICS =====");
+
+statisticsService.DisplayStatistics();
+
+Console.WriteLine("\n===== DAY 9 COMPLETED =====");
+
+
+

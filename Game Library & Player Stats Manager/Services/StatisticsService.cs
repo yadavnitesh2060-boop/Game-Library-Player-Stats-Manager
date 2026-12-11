@@ -1,0 +1,198 @@
+﻿
+
+
+using Game_Library___Player_Stats_Manager.Models;
+using Game_Library___Player_Stats_Manager.Services;
+using System;
+using System.Collections.Generic;
+
+namespace Game_Library___Player_Stats_Manager.Services
+{
+    public class StatisticsService
+    {
+        // Store Game Statistics
+        private List<GameStatistics> statistics =
+            new List<GameStatistics>();
+
+        // Input Validation Method
+        private bool ValidateStatistics(GameStatistics stats)
+        {
+            if (string.IsNullOrWhiteSpace(stats.playerId))
+            {
+                Console.WriteLine("Error: Player ID cannot be empty!");
+                return false;
+            }
+
+            if (stats.gamesPlayed < 0 ||
+                stats.gamesWon < 0 ||
+                stats.gamesLost < 0 ||
+                stats.totalScore < 0)
+            {
+                Console.WriteLine("Error: Negative values are not allowed!");
+                return false;
+            }
+
+            if (stats.gamesWon + stats.gamesLost > stats.gamesPlayed)
+            {
+                Console.WriteLine(
+                    "Error: Games Won + Games Lost cannot exceed Games Played!");
+                return false;
+            }
+
+            return true;
+        }
+
+        // Add Statistics Method
+        public void AddStatistics(GameStatistics stats)
+        {
+            if (!ValidateStatistics(stats))
+            {
+                return;
+            }
+
+            GameStatistics? existing = statistics.Find(s =>
+                s.playerId.Equals(
+                    stats.playerId,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (existing != null)
+            {
+                Console.WriteLine("Statistics already exist for this Player!");
+                return;
+            }
+
+            statistics.Add(stats);
+
+            Console.WriteLine("Statistics Added Successfully!");
+        }
+
+        // Update Statistics Method
+        public void UpdateStatistics(
+            string playerId,
+            int gamesPlayed,
+            int gamesWon,
+            int gamesLost,
+            int totalScore)
+        {
+            GameStatistics? stats = statistics.Find(s =>
+                s.playerId.Equals(
+                    playerId,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (stats == null)
+            {
+                Console.WriteLine("Statistics Not Found!");
+                return;
+            }
+
+            GameStatistics updatedStats = new GameStatistics(
+                playerId,
+                gamesPlayed,
+                gamesWon,
+                gamesLost,
+                totalScore
+            );
+
+            if (!ValidateStatistics(updatedStats))
+            {
+                return;
+            }
+
+            stats.gamesPlayed = gamesPlayed;
+            stats.gamesWon = gamesWon;
+            stats.gamesLost = gamesLost;
+            stats.totalScore = totalScore;
+
+            Console.WriteLine("Statistics Updated Successfully!");
+        }
+
+        // Display Statistics Method
+        public void DisplayStatistics()
+        {
+            Console.WriteLine("\n===== All Game Statistics =====");
+
+            if (statistics.Count == 0)
+            {
+                Console.WriteLine("No Statistics Available!");
+                return;
+            }
+
+            foreach (GameStatistics stats in statistics)
+            {
+                Console.WriteLine("Player ID: " + stats.playerId);
+                Console.WriteLine("Games Played: " + stats.gamesPlayed);
+                Console.WriteLine("Games Won: " + stats.gamesWon);
+                Console.WriteLine("Games Lost: " + stats.gamesLost);
+                Console.WriteLine("Total Score: " + stats.totalScore);
+                Console.WriteLine();
+            }
+        }
+        private List<GameStatistics> Statistics = new List<GameStatistics>();
+        // 1. Search Statistics Method
+        public void SearchStatistics(string playerId)
+        {
+            GameStatistics? stats = statistics.Find(s =>
+                s.playerId.Equals(
+                    playerId,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (stats != null)
+            {
+                Console.WriteLine("\n===== Statistics Found =====");
+                Console.WriteLine("Player ID: " + stats.playerId);
+                Console.WriteLine("Games Played: " + stats.gamesPlayed);
+                Console.WriteLine("Games Won: " + stats.gamesWon);
+                Console.WriteLine("Games Lost: " + stats.gamesLost);
+                Console.WriteLine("Total Score: " + stats.totalScore);
+            }
+            else
+            {
+                Console.WriteLine("Statistics Not Found!");
+            }
+        }
+        // 2. Delete Statistics Method
+        public void DeleteStatistics(string playerId)
+        {
+            GameStatistics? stats = statistics.Find(s =>
+                s.playerId.Equals(
+                    playerId,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (stats != null)
+            {
+                statistics.Remove(stats);
+                Console.WriteLine("Statistics Deleted Successfully!");
+            }
+            else
+            {
+                Console.WriteLine("Statistics Not Found!");
+            }
+        }
+        // 3. Calculate Win Percentage
+        public void CalculateWinPercentage(string playerId)
+        {
+            GameStatistics? stats = statistics.Find(s =>
+                s.playerId.Equals(
+                    playerId,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (stats == null)
+            {
+                Console.WriteLine("Statistics Not Found!");
+                return;
+            }
+
+            if (stats.gamesPlayed == 0)
+            {
+                Console.WriteLine("Win Percentage: 0.00%");
+                return;
+            }
+
+            double winPercentage =
+                (double)stats.gamesWon / stats.gamesPlayed * 100;
+
+            Console.WriteLine(
+                "Win Percentage: " + winPercentage.ToString("F2") + "%");
+        }
+    }
+}
