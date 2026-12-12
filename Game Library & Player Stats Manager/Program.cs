@@ -111,7 +111,8 @@ statisticsService.AddStatistics(
 
 statisticsService.AddStatistics(
     new GameStatistics("P002", 8, 5, 3, 1200));
-
+statisticsService.AddStatistics(
+    new GameStatistics("P003", 12, 8, 4, 1800));
 
 // 1. Search Statistics
 Console.WriteLine("\n===== 1. SEARCH STATISTICS =====");
@@ -174,5 +175,17 @@ statisticsService.DisplayStatistics();
 
 Console.WriteLine("\n===== DAY 9 COMPLETED =====");
 
+
+
+
+// Sort Highest to Lowest
+Console.WriteLine("\n===== SORT HIGHEST TO LOWEST =====");
+statisticsService.SortByHighestScore();
+
+// Sort Lowest to Highest
+Console.WriteLine("\n===== SORT LOWEST TO HIGHEST =====");
+statisticsService.SortByLowestScore();
+
+Console.WriteLine("\n===== DAY 10 COMPLETED =====");
 
 

@@ -194,5 +194,26 @@ namespace Game_Library___Player_Stats_Manager.Services
             Console.WriteLine(
                 "Win Percentage: " + winPercentage.ToString("F2") + "%");
         }
+
+        // Sort Highest Score to Lowest
+        public void SortByHighestScore()
+        {
+            statistics.Sort((a, b) =>
+                b.totalScore.CompareTo(a.totalScore));
+
+            Console.WriteLine("\n===== HIGHEST TO LOWEST =====");
+            DisplayStatistics();
+        }
+
+        // Sort Lowest Score to Highest
+        public void SortByLowestScore()
+        {
+            statistics.Sort((a, b) =>
+                a.totalScore.CompareTo(b.totalScore));
+
+            Console.WriteLine("\n===== LOWEST TO HIGHEST =====");
+            DisplayStatistics();
+        }
+
     }
 }
