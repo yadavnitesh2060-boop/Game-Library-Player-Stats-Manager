@@ -5,6 +5,7 @@ using Game_Library___Player_Stats_Manager.Models;
 using Game_Library___Player_Stats_Manager.Services;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Game_Library___Player_Stats_Manager.Services
 {
@@ -215,5 +216,32 @@ namespace Game_Library___Player_Stats_Manager.Services
             DisplayStatistics();
         }
 
+        // Leaderboard
+        public void DisplayLeaderboard()
+        {
+            Console.WriteLine("\n========== PLAYER LEADERBOARD ==========");
+
+            if (statistics.Count == 0)
+            {
+                Console.WriteLine("No Statistics Available!");
+                return;
+            }
+
+            var leaderboard = statistics
+                .OrderByDescending(s => s.totalScore)
+                .ToList();
+
+            int rank = 1;
+
+            foreach (GameStatistics stats in leaderboard)
+            {
+                Console.WriteLine(
+                    "Rank: " + rank +
+                    " | Player ID: " + stats.playerId +
+                    " | Total Score: " + stats.totalScore);
+
+                rank++;
+            }
+        }
     }
 }

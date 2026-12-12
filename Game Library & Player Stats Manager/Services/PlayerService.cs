@@ -93,13 +93,28 @@ namespace Game_Library___Player_Stats_Manager.Services
                 Console.WriteLine("\nPlayer Not Found!");
             }
         }
-    // Check if Player Exists
-public bool PlayerExists(string playerId)
+        // Check if Player Exists
+        public bool PlayerExists(string playerId)
         {
             return players.Exists(p =>
                 p.playerId.Equals(
                     playerId,
                     StringComparison.OrdinalIgnoreCase));
+        }
+        // Get Player Username
+        public string GetUsernameById(string playerId)
+        {
+            Player? player = players.Find(p =>
+                p.playerId.Equals(
+                    playerId,
+                    StringComparison.OrdinalIgnoreCase));
+
+            if (player != null)
+            {
+                return player.username;
+            }
+
+            return "Unknown";
         }
     }
 }

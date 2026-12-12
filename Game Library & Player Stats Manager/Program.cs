@@ -189,3 +189,11 @@ statisticsService.SortByLowestScore();
 Console.WriteLine("\n===== DAY 10 COMPLETED =====");
 
 
+
+// LEADERBOARD
+
+Console.WriteLine("\n=====  PLAYER LEADERBOARD =====");
+
+statisticsService.DisplayLeaderboard();
+
+Console.WriteLine("\n=====  COMPLETED =====");
