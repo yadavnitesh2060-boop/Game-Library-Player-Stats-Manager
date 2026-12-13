@@ -6,6 +6,9 @@ using Game_Library___Player_Stats_Manager.Services;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.IO;
+using System.Text;
+
 
 namespace Game_Library___Player_Stats_Manager.Services
 {
@@ -242,6 +245,54 @@ namespace Game_Library___Player_Stats_Manager.Services
 
                 rank++;
             }
+        }
+        //  Generate Report
+        public void GenerateReport()
+        {
+            if (statistics.Count == 0)
+            {
+                Console.WriteLine("No Statistics Available!");
+                return;
+            }
+
+            StringBuilder report = new StringBuilder();
+
+            int totalGames = 0;
+            int totalWins = 0;
+            int totalLosses = 0;
+            int totalScore = 0;
+
+            report.AppendLine("========== GAME LIBRARY REPORT ==========");
+            report.AppendLine("Report Date: " + DateTime.Now);
+            report.AppendLine();
+
+            foreach (GameStatistics stats in statistics)
+            {
+                report.AppendLine("Player ID: " + stats.playerId);
+                report.AppendLine("Games Played: " + stats.gamesPlayed);
+                report.AppendLine("Games Won: " + stats.gamesWon);
+                report.AppendLine("Games Lost: " + stats.gamesLost);
+                report.AppendLine("Total Score: " + stats.totalScore);
+                report.AppendLine("------------------------------------------");
+
+                totalGames += stats.gamesPlayed;
+                totalWins += stats.gamesWon;
+                totalLosses += stats.gamesLost;
+                totalScore += stats.totalScore;
+            }
+
+            report.AppendLine();
+            report.AppendLine("========== OVERALL SUMMARY ==========");
+            report.AppendLine("Total Players: " + statistics.Count);
+            report.AppendLine("Total Games: " + totalGames);
+            report.AppendLine("Total Wins: " + totalWins);
+            report.AppendLine("Total Losses: " + totalLosses);
+            report.AppendLine("Total Score: " + totalScore);
+
+            File.WriteAllText("PlayerReport.txt", report.ToString());
+
+            Console.WriteLine("\nReport Generated Successfully!");
+            Console.WriteLine("File Name: PlayerReport.txt");
         }
     }
 }

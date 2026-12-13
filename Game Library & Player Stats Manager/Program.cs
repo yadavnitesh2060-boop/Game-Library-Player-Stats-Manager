@@ -173,7 +173,7 @@ Console.WriteLine("\n===== FINAL STATISTICS =====");
 
 statisticsService.DisplayStatistics();
 
-Console.WriteLine("\n===== DAY 9 COMPLETED =====");
+Console.WriteLine("\n=====  COMPLETED =====");
 
 
 
@@ -197,3 +197,14 @@ Console.WriteLine("\n=====  PLAYER LEADERBOARD =====");
 statisticsService.DisplayLeaderboard();
 
 Console.WriteLine("\n=====  COMPLETED =====");
+
+
+//  REPORT GENERATION
+
+Console.WriteLine("\n=====  REPORT GENERATION =====");
+
+statisticsService.GenerateReport();
+
+Console.WriteLine("\n=====  COMPLETED =====");
+
+
