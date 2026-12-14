@@ -5,7 +5,10 @@
 using Game_Library___Player_Stats_Manager.Models;
 using Game_Library___Player_Stats_Manager.Services;
 
+// Create Services
 PlayerService service = new PlayerService();
+StatisticsService statisticsService = new StatisticsService();
+
 
 // Add players
 service.AddPlayer(new Player("P001", "Nitesh"));
@@ -67,9 +70,6 @@ Console.WriteLine("Total Score: " + stats.totalScore);
 
 
 
-
-// Create Statistics Service
-StatisticsService statisticsService = new StatisticsService();
 
 // Add Player Statistics
 statisticsService.AddStatistics(
@@ -204,6 +204,18 @@ Console.WriteLine("\n=====  COMPLETED =====");
 Console.WriteLine("\n=====  REPORT GENERATION =====");
 
 statisticsService.GenerateReport();
+
+Console.WriteLine("\n=====  COMPLETED =====");
+
+// DAY 13: JSON SERIALIZATION
+
+Console.WriteLine("\n=====  JSON SERIALIZATION =====");
+
+// Save Players to JSON
+service.SavePlayersToJson();
+
+// Save Statistics to JSON
+statisticsService.SaveStatisticsToJson();
 
 Console.WriteLine("\n=====  COMPLETED =====");
 

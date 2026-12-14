@@ -1,7 +1,8 @@
 ﻿using Game_Library___Player_Stats_Manager.Models;
 using System;
 using System.Collections.Generic;
-using System.Text;
+using System.IO;
+using System.Text.Json;
 
 
 
@@ -115,6 +116,27 @@ namespace Game_Library___Player_Stats_Manager.Services
             }
 
             return "Unknown";
+        }
+
+        public IReadOnlyList<Player> GetPlayers()
+        {
+            return players.AsReadOnly();
+        }
+        // Save Players to JSON
+        public void SavePlayersToJson()
+        {
+            Directory.CreateDirectory("Data");
+
+            string json = JsonSerializer.Serialize(
+                players,
+                new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                });
+
+            File.WriteAllText("Data/players.json", json);
+
+            Console.WriteLine("Players Saved Successfully!");
         }
     }
 }

@@ -8,6 +8,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.IO;
 using System.Text;
+using System.IO;
+using System.Text.Json;
+
 
 
 namespace Game_Library___Player_Stats_Manager.Services
@@ -294,5 +297,23 @@ namespace Game_Library___Player_Stats_Manager.Services
             Console.WriteLine("\nReport Generated Successfully!");
             Console.WriteLine("File Name: PlayerReport.txt");
         }
+        // Save Statistics to JSON
+        public void SaveStatisticsToJson()
+        {
+            Directory.CreateDirectory("Data");
+
+            string json = JsonSerializer.Serialize(
+                statistics,
+                new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                });
+
+            File.WriteAllText("Data/statistics.json", json);
+
+            Console.WriteLine("Statistics Saved Successfully!");
+        }
+
+
     }
 }
