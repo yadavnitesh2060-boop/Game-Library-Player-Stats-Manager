@@ -138,6 +138,40 @@ namespace Game_Library___Player_Stats_Manager.Services
 
             Console.WriteLine("Players Saved Successfully!");
         }
+    //  Load Players from JSON
+public void LoadPlayersFromJson()
+        {
+            string filePath = "Data/players.json";
+
+            if (!File.Exists(filePath))
+            {
+                Console.WriteLine("Players JSON file not found!");
+                return;
+            }
+
+            try
+            {
+                string json = File.ReadAllText(filePath);
+
+                List<Player>? loadedPlayers =
+                    JsonSerializer.Deserialize<List<Player>>(json);
+
+                if (loadedPlayers == null)
+                {
+                    Console.WriteLine("No Player Data Found!");
+                    return;
+                }
+
+                players.Clear();
+                players.AddRange(loadedPlayers);
+
+                Console.WriteLine("Players Loaded Successfully!");
+            }
+            catch (JsonException)
+            {
+                Console.WriteLine("Invalid Players JSON File!");
+            }
+        }
     }
 }
 

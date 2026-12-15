@@ -315,5 +315,39 @@ namespace Game_Library___Player_Stats_Manager.Services
         }
 
 
+        //  Load Statistics from JSON
+        public void LoadStatisticsFromJson()
+        {
+            string filePath = "Data/statistics.json";
+
+            if (!File.Exists(filePath))
+            {
+                Console.WriteLine("Statistics JSON file not found!");
+                return;
+            }
+
+            try
+            {
+                string json = File.ReadAllText(filePath);
+
+                List<GameStatistics>? loadedStatistics =
+                    JsonSerializer.Deserialize<List<GameStatistics>>(json);
+
+                if (loadedStatistics == null)
+                {
+                    Console.WriteLine("No Statistics Data Found!");
+                    return;
+                }
+
+                statistics.Clear();
+                statistics.AddRange(loadedStatistics);
+
+                Console.WriteLine("Statistics Loaded Successfully!");
+            }
+            catch (JsonException)
+            {
+                Console.WriteLine("Invalid Statistics JSON File!");
+            }
+        }
     }
 }

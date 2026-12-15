@@ -207,7 +207,7 @@ statisticsService.GenerateReport();
 
 Console.WriteLine("\n=====  COMPLETED =====");
 
-// DAY 13: JSON SERIALIZATION
+//  JSON SERIALIZATION
 
 Console.WriteLine("\n=====  JSON SERIALIZATION =====");
 
@@ -219,4 +219,22 @@ statisticsService.SaveStatisticsToJson();
 
 Console.WriteLine("\n=====  COMPLETED =====");
 
+//  JSON DESERIALIZATION
 
+Console.WriteLine("\n=====  JSON DESERIALIZATION =====");
+
+// Load Players
+service.LoadPlayersFromJson();
+
+// Display Loaded Players
+Console.WriteLine("\n===== LOADED PLAYERS =====");
+service.DisplayPlayers();
+
+// Load Statistics
+statisticsService.LoadStatisticsFromJson();
+
+// Display Loaded Statistics
+Console.WriteLine("\n===== LOADED STATISTICS =====");
+statisticsService.DisplayStatistics();
+
+Console.WriteLine("\n=====  COMPLETED =====");
