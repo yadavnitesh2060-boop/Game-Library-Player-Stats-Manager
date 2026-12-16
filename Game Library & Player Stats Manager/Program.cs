@@ -9,6 +9,8 @@ using Game_Library___Player_Stats_Manager.Services;
 PlayerService service = new PlayerService();
 StatisticsService statisticsService = new StatisticsService();
 
+// Create Logger Service
+LoggerService logger = new LoggerService();
 
 // Add players
 service.AddPlayer(new Player("P001", "Nitesh"));
@@ -238,3 +240,46 @@ Console.WriteLine("\n===== LOADED STATISTICS =====");
 statisticsService.DisplayStatistics();
 
 Console.WriteLine("\n=====  COMPLETED =====");
+
+//  EXCEPTION HANDLING
+
+Console.WriteLine("\n===== DAY 15: EXCEPTION HANDLING =====");
+
+try
+{
+    Console.WriteLine("Program Running Successfully!");
+
+    logger.WriteLog("Program Started Successfully");
+
+    // Test Player Save
+    service.SavePlayersToJson();
+
+    // Test Statistics Save
+    statisticsService.SaveStatisticsToJson();
+
+    logger.WriteLog("JSON Data Saved Successfully");
+
+    Console.WriteLine("All Operations Completed!");
+}
+catch (Exception ex)
+{
+    Console.WriteLine("An Error Occurred: " + ex.Message);
+
+    logger.LogError(ex.Message);
+}
+
+Console.WriteLine("\n===== DAY 15 COMPLETED =====");
+
+
+//  LOGGING TEST
+
+Console.WriteLine("\n===== LOGGING TEST =====");
+
+logger.WriteLog("Player Added Successfully");
+logger.WriteLog("Player Updated Successfully");
+logger.WriteLog("Statistics Added Successfully");
+logger.WriteLog("JSON Serialization Completed");
+
+Console.WriteLine("Logging Test Completed!");
+
+

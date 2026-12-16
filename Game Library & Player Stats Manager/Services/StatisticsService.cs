@@ -21,6 +21,9 @@ namespace Game_Library___Player_Stats_Manager.Services
         private List<GameStatistics> statistics =
             new List<GameStatistics>();
 
+        // Create Logger
+        private LoggerService logger = new LoggerService();
+
         // Input Validation Method
         private bool ValidateStatistics(GameStatistics stats)
         {
@@ -71,6 +74,8 @@ namespace Game_Library___Player_Stats_Manager.Services
             statistics.Add(stats);
 
             Console.WriteLine("Statistics Added Successfully!");
+            // Save Log
+            logger.WriteLog("Statistics Added Successfully: " + stats.playerId);
         }
 
         // Update Statistics Method
@@ -111,6 +116,8 @@ namespace Game_Library___Player_Stats_Manager.Services
             stats.totalScore = totalScore;
 
             Console.WriteLine("Statistics Updated Successfully!");
+            // Save Log
+            logger.WriteLog("Statistics Updated Successfully: " + playerId);
         }
 
         // Display Statistics Method
@@ -169,6 +176,8 @@ namespace Game_Library___Player_Stats_Manager.Services
             {
                 statistics.Remove(stats);
                 Console.WriteLine("Statistics Deleted Successfully!");
+                // Save Log
+                logger.WriteLog("Statistics Deleted Successfully: " + playerId);
             }
             else
             {

@@ -16,12 +16,16 @@ namespace Game_Library___Player_Stats_Manager.Services
         // Store Players
         private List<Player> players = new List<Player>();
 
+        // Create Logger
+        private LoggerService logger = new LoggerService();
+
         // Add Player Method
         public void AddPlayer(Player player)
         {
             players.Add(player);
 
             Console.WriteLine("Player Added Successfully!");
+            logger.WriteLog("Player Added Successfully: " + player.playerId);
         }
 
         // Display Players Method
@@ -67,10 +71,14 @@ namespace Game_Library___Player_Stats_Manager.Services
                 Console.WriteLine("\nPlayer Updated Successfully!");
                 Console.WriteLine("Player ID: " + player.playerId);
                 Console.WriteLine("New Username: " + player.username);
+
+                // Save Log
+                logger.WriteLog("Player Updated Successfully: " + playerId);
             }
             else
             {
                 Console.WriteLine("\nPlayer Not Found!");
+                
             }
         }
         // Delete Player Method
@@ -88,6 +96,9 @@ namespace Game_Library___Player_Stats_Manager.Services
                 Console.WriteLine("\nPlayer Deleted Successfully!");
                 Console.WriteLine("Deleted Player ID: " + player.playerId);
                 Console.WriteLine("Deleted Username: " + player.username);
+
+                // Save Log
+                logger.WriteLog("Player Deleted Successfully: " + playerId);
             }
             else
             {
