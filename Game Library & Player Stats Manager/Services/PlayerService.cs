@@ -3,35 +3,47 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
+using Game_Library___Player_Stats_Manager.Interfaces;
 
 
-
-
-using Game_Library___Player_Stats_Manager.Models;
 
 namespace Game_Library___Player_Stats_Manager.Services
 {
-    public class PlayerService
+    public class PlayerService : IPlayerService
     {
-        // Store Players
-        private List<Player> players = new List<Player>();
+        // Repository
+        private readonly IPlayerRepository repository;
 
-        // Create Logger
+        // Logger
         private LoggerService logger = new LoggerService();
 
-        // Add Player Method
+        // Constructor Injection
+        public PlayerService(IPlayerRepository repository)
+        {
+            this.repository = repository;
+        }
+
+        // Add Player
         public void AddPlayer(Player player)
         {
-            players.Add(player);
+            repository.Add(player);
 
             Console.WriteLine("Player Added Successfully!");
             logger.WriteLog("Player Added Successfully: " + player.playerId);
         }
 
-        // Display Players Method
+        // Display Players
         public void DisplayPlayers()
         {
             Console.WriteLine("\n===== All Players =====");
+
+            List<Player> players = repository.GetAllPlayers();
+
+            if (players.Count == 0)
+            {
+                Console.WriteLine("No Players Available!");
+                return;
+            }
 
             foreach (Player player in players)
             {
@@ -41,9 +53,11 @@ namespace Game_Library___Player_Stats_Manager.Services
             }
         }
 
-        // Search Player Method
+        // Search Player
         public void SearchPlayer(string searchValue)
         {
+            List<Player> players = repository.GetAllPlayers();
+
             Player? foundPlayer = players.Find(p =>
                 p.playerId.Equals(searchValue, StringComparison.OrdinalIgnoreCase) ||
                 p.username.Equals(searchValue, StringComparison.OrdinalIgnoreCase));
@@ -59,45 +73,42 @@ namespace Game_Library___Player_Stats_Manager.Services
                 Console.WriteLine("\nPlayer Not Found!");
             }
         }
-        // Update Player Method
+
+        // Update Player
         public void UpdatePlayer(string playerId, string newUsername)
         {
-            Player? player = players.Find(p => p.playerId == playerId);
+            Player? player = repository.GetById(playerId);
 
             if (player != null)
             {
                 player.username = newUsername;
+                repository.Update(player);
 
                 Console.WriteLine("\nPlayer Updated Successfully!");
                 Console.WriteLine("Player ID: " + player.playerId);
                 Console.WriteLine("New Username: " + player.username);
 
-                // Save Log
                 logger.WriteLog("Player Updated Successfully: " + playerId);
             }
             else
             {
                 Console.WriteLine("\nPlayer Not Found!");
-                
             }
         }
-        // Delete Player Method
+
+        // Delete Player
         public void DeletePlayer(string playerId)
         {
-            Player? player = players.Find(p =>
-                p.playerId.Equals(
-                    playerId,
-                    StringComparison.OrdinalIgnoreCase));
+            Player? player = repository.GetById(playerId);
 
             if (player != null)
             {
-                players.Remove(player);
+                repository.Delete(playerId);
 
                 Console.WriteLine("\nPlayer Deleted Successfully!");
                 Console.WriteLine("Deleted Player ID: " + player.playerId);
                 Console.WriteLine("Deleted Username: " + player.username);
 
-                // Save Log
                 logger.WriteLog("Player Deleted Successfully: " + playerId);
             }
             else
@@ -105,21 +116,17 @@ namespace Game_Library___Player_Stats_Manager.Services
                 Console.WriteLine("\nPlayer Not Found!");
             }
         }
-        // Check if Player Exists
+
+        // Check Player Exists
         public bool PlayerExists(string playerId)
         {
-            return players.Exists(p =>
-                p.playerId.Equals(
-                    playerId,
-                    StringComparison.OrdinalIgnoreCase));
+            return repository.GetById(playerId) != null;
         }
-        // Get Player Username
+
+        // Get Username By ID
         public string GetUsernameById(string playerId)
         {
-            Player? player = players.Find(p =>
-                p.playerId.Equals(
-                    playerId,
-                    StringComparison.OrdinalIgnoreCase));
+            Player? player = repository.GetById(playerId);
 
             if (player != null)
             {
@@ -129,58 +136,31 @@ namespace Game_Library___Player_Stats_Manager.Services
             return "Unknown";
         }
 
+        // Get All Players
         public IReadOnlyList<Player> GetPlayers()
         {
-            return players.AsReadOnly();
+            return repository.GetAllPlayers().AsReadOnly();
         }
+
         // Save Players to JSON
         public void SavePlayersToJson()
         {
-            Directory.CreateDirectory("Data");
-
-            string json = JsonSerializer.Serialize(
-                players,
-                new JsonSerializerOptions
-                {
-                    WriteIndented = true
-                });
-
-            File.WriteAllText("Data/players.json", json);
-
+            repository.Save();
             Console.WriteLine("Players Saved Successfully!");
         }
-    //  Load Players from JSON
-public void LoadPlayersFromJson()
+
+        // Load Players from JSON
+        public void LoadPlayersFromJson()
         {
-            string filePath = "Data/players.json";
-
-            if (!File.Exists(filePath))
-            {
-                Console.WriteLine("Players JSON file not found!");
-                return;
-            }
-
             try
             {
-                string json = File.ReadAllText(filePath);
-
-                List<Player>? loadedPlayers =
-                    JsonSerializer.Deserialize<List<Player>>(json);
-
-                if (loadedPlayers == null)
-                {
-                    Console.WriteLine("No Player Data Found!");
-                    return;
-                }
-
-                players.Clear();
-                players.AddRange(loadedPlayers);
-
+                repository.Load();
                 Console.WriteLine("Players Loaded Successfully!");
             }
-            catch (JsonException)
+            catch (Exception ex)
             {
-                Console.WriteLine("Invalid Players JSON File!");
+                Console.WriteLine("Error Loading Players: " + ex.Message);
+                logger.LogError(ex.Message);
             }
         }
     }

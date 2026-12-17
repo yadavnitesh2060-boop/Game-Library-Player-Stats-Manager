@@ -1,12 +1,16 @@
 ﻿
 
-
-
-using Game_Library___Player_Stats_Manager.Models;
+using Game_Library___Player_Stats_Manager.Data;
+using Game_Library___Player_Stats_Manager.Interfaces;
 using Game_Library___Player_Stats_Manager.Services;
 
+using Game_Library___Player_Stats_Manager.Models;
+
+// Create Player Repository
+IPlayerRepository repository = new JsonPlayerRepository();
+
 // Create Services
-PlayerService service = new PlayerService();
+PlayerService service = new PlayerService(repository);
 StatisticsService statisticsService = new StatisticsService();
 
 // Create Logger Service
