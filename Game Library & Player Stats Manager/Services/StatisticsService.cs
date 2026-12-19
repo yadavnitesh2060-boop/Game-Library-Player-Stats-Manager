@@ -1,21 +1,22 @@
 ﻿
 
 
+using Game_Library___Player_Stats_Manager.Interfaces;
 using Game_Library___Player_Stats_Manager.Models;
 using Game_Library___Player_Stats_Manager.Services;
 using System;
 using System.Collections.Generic;
+using System.IO;
+using System.IO;
 using System.Linq;
-using System.IO;
 using System.Text;
-using System.IO;
 using System.Text.Json;
 
 
 
 namespace Game_Library___Player_Stats_Manager.Services
 {
-    public class StatisticsService
+    public class StatisticsService : IStatisticsService
     {
         // Store Game Statistics
         private List<GameStatistics> statistics =
