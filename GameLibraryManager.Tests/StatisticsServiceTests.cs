@@ -11,7 +11,9 @@ using System.IO;
 namespace GameLibraryManager.Tests
 {
     [TestClass]
+    [DoNotParallelize]
     public class StatisticsServiceTests
+    
     {
         [TestMethod]
         public void AddStatistics_ShouldAddSuccessfully()
